@@ -78,14 +78,17 @@
 
 <script>
     const noBtn = document.getElementById("no");
-    const container = document.querySelector(".buttons");
+    const yesBtn = document.getElementById("yes");
+
+    // ustawiamy pozycję względem całego ekranu
+    noBtn.style.position = "fixed";
 
     function moveButton() {
-        const containerRect = container.getBoundingClientRect();
-        const btnRect = noBtn.getBoundingClientRect();
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
 
-        const maxX = containerRect.width - btnRect.width;
-        const maxY = containerRect.height - btnRect.height;
+        const maxX = window.innerWidth - btnWidth - 20;
+        const maxY = window.innerHeight - btnHeight - 20;
 
         const x = Math.random() * maxX;
         const y = Math.random() * maxY;
@@ -100,11 +103,13 @@
         moveButton();
     });
 
-    document.getElementById("yes").addEventListener("click", () => {
-        alert("💖 Supi Myszko! Kocham Cię!!! 💖");
+    yesBtn.addEventListener("click", () => {
+        alert("💖 TU WPISZ SWÓJ TEKST 💖");
     });
 </script>
 
+
 </body>
 </html>
+
 
